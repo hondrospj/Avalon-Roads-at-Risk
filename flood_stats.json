@@ -1,6 +1,6 @@
 {
   "schema": "roads-at-risk-flood-stats-v2",
-  "generatedAt": "2026-12-07T02:32:43.338Z",
+  "generatedAt": "2026-12-07T08:33:30.967Z",
   "gaugeName": "Avalon",
   "station": {
     "usgsGaugeId": "01411355",
@@ -11,11 +11,11 @@
   },
   "archive": {
     "startDate": "2007-10-01",
-    "endDate": "2026-12-06",
-    "days": 6781,
+    "endDate": "2026-12-07",
+    "days": 6782,
     "years": 18.57,
     "classificationCounts": {
-      "none": 6317,
+      "none": 6318,
       "minor": 422,
       "moderate": 35,
       "major": 7
@@ -1317,6 +1317,7 @@
     1.89,
     1.89,
     1.89,
+    1.9,
     1.9,
     1.9,
     1.9,
@@ -47605,6 +47606,12 @@
       "peakNavd88Ft": 3.08,
       "peakMllwFt": 5.66,
       "classification": "none"
+    },
+    {
+      "date": "2026-12-07",
+      "peakNavd88Ft": 1.9,
+      "peakMllwFt": 4.48,
+      "classification": "none"
     }
   ],
   "observationRefresh": {
@@ -47613,11 +47620,11 @@
     "datum": "NAVD88",
     "units": "ft",
     "timeZone": "America/New_York",
-    "fetchedAtUtc": "2026-12-07T02:32:43.338Z",
-    "latestObservationUtc": "2026-12-07T02:18:00.000Z",
+    "fetchedAtUtc": "2026-12-07T08:33:30.967Z",
+    "latestObservationUtc": "2026-12-07T08:18:00.000Z",
     "source": "USGS continuous API; WaterServices fallback",
     "sourceUrl": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-01411355&parameter_code=72279",
     "method": "Local-calendar daily maxima; stored maxima retained on overlap; existing tide/trend calibration unchanged",
-    "observationsFetched": 984
+    "observationsFetched": 1044
   }
 }
