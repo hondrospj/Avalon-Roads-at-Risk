@@ -1,6 +1,6 @@
 {
   "schema": "roads-at-risk-flood-stats-v2",
-  "generatedAt": "2026-12-28T14:30:11.416Z",
+  "generatedAt": "2026-12-28T20:29:42.556Z",
   "gaugeName": "Avalon",
   "station": {
     "usgsGaugeId": "01411355",
@@ -16,8 +16,8 @@
     "years": 18.63,
     "classificationCounts": {
       "none": 6336,
-      "minor": 424,
-      "moderate": 36,
+      "minor": 423,
+      "moderate": 37,
       "major": 7
     }
   },
@@ -121,18 +121,18 @@
     },
     {
       "rank": 9,
-      "date": "2025-10-12",
-      "displayDate": "Oct 12, 2025",
-      "heightNavd88Ft": 5.03,
-      "heightMllwFt": 7.61,
+      "date": "2026-12-28",
+      "displayDate": "Dec 28, 2026",
+      "heightNavd88Ft": 5.11,
+      "heightMllwFt": 7.69,
       "classification": "moderate"
     },
     {
       "rank": 10,
-      "date": "2015-10-02",
-      "displayDate": "Oct 2, 2015",
-      "heightNavd88Ft": 5.02,
-      "heightMllwFt": 7.6,
+      "date": "2025-10-12",
+      "displayDate": "Oct 12, 2025",
+      "heightNavd88Ft": 5.03,
+      "heightMllwFt": 7.61,
       "classification": "moderate"
     }
   ],
@@ -6761,7 +6761,6 @@
     3.77,
     3.77,
     3.77,
-    3.77,
     3.78,
     3.78,
     3.78,
@@ -6932,6 +6931,7 @@
     4.94,
     5.02,
     5.03,
+    5.11,
     5.17,
     5.25,
     5.35,
@@ -47756,9 +47756,9 @@
     },
     {
       "date": "2026-12-28",
-      "peakNavd88Ft": 3.77,
-      "peakMllwFt": 6.35,
-      "classification": "minor"
+      "peakNavd88Ft": 5.11,
+      "peakMllwFt": 7.69,
+      "classification": "moderate"
     }
   ],
   "observationRefresh": {
@@ -47767,11 +47767,11 @@
     "datum": "NAVD88",
     "units": "ft",
     "timeZone": "America/New_York",
-    "fetchedAtUtc": "2026-12-28T14:30:11.416Z",
-    "latestObservationUtc": "2026-12-28T14:12:00.000Z",
+    "fetchedAtUtc": "2026-12-28T20:29:42.556Z",
+    "latestObservationUtc": "2026-12-28T20:18:00.000Z",
     "source": "USGS continuous API; WaterServices fallback",
     "sourceUrl": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-01411355&parameter_code=72279",
     "method": "Local-calendar daily maxima; stored maxima retained on overlap; existing tide/trend calibration unchanged",
-    "observationsFetched": 862
+    "observationsFetched": 923
   }
 }
