@@ -52,7 +52,10 @@ def validate_source(root, app, now=None):
         assert forecast['stationId'] == '8535419' and forecast['usgsGaugeId'] == '01411355'
         assert forecast['operationalForecastProduct'] == 'TWL' and forecast['operationalForecastStatistic'] == 'ensemble_mean'
         assert forecast['navd88OffsetFromMllwFt'] == -2.58 and forecast['mapDatum'] == 'NAVD88'
-        assert forecast['thresholdsNAVD88'] == {'minorLow': 3.42, 'moderateLow': 4.42, 'majorLow': 5.22}
+        assert forecast['thresholdsNAVD88'] == {'minorLow': 3.42, 'moderateLow': 4.42, 'majorLow': 5.42}
+        assert forecast['thresholdsMLLW'] == {'minorLow': 6.0, 'moderateLow': 7.0, 'majorLow': 8.0}
+        assert observed['thresholdsNAVD88'] == forecast['thresholdsNAVD88']
+        assert observed['thresholdsMLLW'] == forecast['thresholdsMLLW']
         assert observed['site'] == '01411355' and observed['parameterCd'] == '72279' and observed['datum'] == 'NAVD88'
         assert observed['navd88OffsetFromMllwFt'] == -2.58
         latest = max(stamp(hour['timeUtc']) for day in observed['days'] for hour in day.get('hours', []) if hour.get('navd88StageFt') is not None)
@@ -63,7 +66,8 @@ def validate_source(root, app, now=None):
         stats = read(root, 'flood_stats.json')
         assert stats['station']['usgsGaugeId'] == '01411355' and stats['station']['usgsParameterCode'] == '72279' and stats['station']['datum'] == 'NAVD88'
         assert stats['datum']['navd88OffsetFromMllwFt'] == -2.58
-        assert stats['thresholds']['navd88'] == {'minor': 3.42, 'moderate': 4.42, 'major': 5.22}
+        assert stats['thresholds']['navd88'] == {'minor': 3.42, 'moderate': 4.42, 'major': 5.42}
+        assert stats['thresholds']['mllw'] == {'minor': 6.0, 'moderate': 7.0, 'major': 8.0}
         refresh = stats['observationRefresh']
         assert refresh['site'] == '01411355' and refresh['parameterCd'] == '72279' and refresh['datum'] == 'NAVD88'
         assert refresh['units'] == 'ft' and refresh['timeZone'] == 'America/New_York'

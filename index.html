@@ -4556,7 +4556,7 @@
     function datumLabel(){ return activeDatum().toUpperCase(); }
     function datumOffsetFt(){
       return activeDatum() === "mllw"
-        ? Number(state.floodStats?.datum?.mllwOffsetFromNavd88Ft ?? .45)
+        ? Number(state.floodStats?.datum?.mllwOffsetFromNavd88Ft ?? 2.58)
         : 0;
     }
     function toDisplayDatum(value){
@@ -4573,7 +4573,7 @@
     function activeDatumThresholds(){
       const thresholds = state.floodStats?.thresholds?.[activeDatum()];
       if(thresholds) return thresholds;
-      const fallback = state.floodStats?.thresholds?.navd88 || { minor:3.42, moderate:4.42, major:5.22 };
+      const fallback = state.floodStats?.thresholds?.navd88 || { minor:3.42, moderate:4.42, major:5.42 };
       if(activeDatum() === "mllw"){
         const offset = datumOffsetFt();
         return {
@@ -5163,7 +5163,7 @@
     }
 
     function classifyStage(stageFt){
-      const thresholds = state.floodStats?.thresholds?.navd88 || { minor:3.42, moderate:4.42, major:5.22 };
+      const thresholds = state.floodStats?.thresholds?.navd88 || { minor:3.42, moderate:4.42, major:5.42 };
       if(stageFt >= thresholds.major) return { label:"Major+", color:"var(--major)" };
       if(stageFt >= thresholds.moderate) return { label:"Moderate", color:"var(--moderate)" };
       if(stageFt >= thresholds.minor) return { label:"Minor", color:"var(--minor)" };
@@ -6089,7 +6089,7 @@
 
     function pointStats(point){
       if(!point || !Number.isFinite(point.elevationFt)) return null;
-      const mllwOffset = state.floodStats?.datum?.mllwOffsetFromNavd88Ft ?? .45;
+      const mllwOffset = state.floodStats?.datum?.mllwOffsetFromNavd88Ft ?? 2.58;
       const uncertainty = state.uncertaintyFt;
       const stageClass = classifyStage(point.elevationFt);
       const bucketStageFt = snapStageBucket(point.elevationFt);
@@ -6881,9 +6881,15 @@
       const [metadata, boundary, floodStats] = await Promise.all([
         fetch(METADATA_URL).then(r => r.json()),
         fetch(BOUNDARY_URL).then(r => r.json()),
-        fetch(FLOOD_STATS_URL).then(r => r.json())
+        fetch(FLOOD_STATS_URL+"?stage=AVLN4-8", {cache:"no-cache"}).then(r => r.json())
       ]);
       state.metadata = metadata;
+      if (floodStats.station?.usgsGaugeId !== "01411355" ||
+          floodStats.datum?.mllwOffsetFromNavd88Ft !== 2.58 ||
+          floodStats.thresholds?.navd88?.major !== 5.42 ||
+          floodStats.thresholds?.mllw?.major !== 8) {
+        throw new Error("Avalon gauge or flood categories are out of date. Please refresh.");
+      }
       state.floodStats = floodStats;
       state.width = metadata.width;
       state.height = metadata.height;

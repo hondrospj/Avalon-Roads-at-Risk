@@ -18,3 +18,13 @@ test('wrong station/datum and stale/empty upstream data fail instead of stamping
  a=baseline();assert.throws(()=>update(a,[],new Date()));
  assert.throws(()=>update(a,[{t:'2026-10-27T00:00:00Z',ft:2}],new Date('2026-10-28T14:25:00Z')));
 });
+test('AVLN4 uses 8.00 ft MLLW for Major and keeps the Avalon offset during startup',()=>{
+ const s=baseline(),source=fs.readFileSync('index.html','utf8');
+ check(s);
+ assert.equal(source.match(/mllwOffsetFromNavd88Ft \?\? 2\.58/g)?.length,2);
+ assert.equal(s.thresholds.mllw.major,8);
+ assert.equal(s.thresholds.navd88.major,5.42);
+ const {classify}=require('../tools/update_history');
+ for(const r of s.dailyPeakArchive)assert.equal(r.classification,classify(r.peakNavd88Ft,s.thresholds.navd88),r.date);
+ for(const n of [7.79,7.8,7.99,8,8.01])assert.equal(classify(n,s.thresholds.mllw),n>=8?'major':'moderate');
+});

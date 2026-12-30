@@ -17,8 +17,8 @@
     "classificationCounts": {
       "none": 6337,
       "minor": 423,
-      "moderate": 37,
-      "major": 7
+      "moderate": 40,
+      "major": 4
     }
   },
   "tideModel": {
@@ -45,12 +45,12 @@
     "navd88": {
       "minor": 3.42,
       "moderate": 4.42,
-      "major": 5.22
+      "major": 5.42
     },
     "mllw": {
       "minor": 6,
       "moderate": 7,
-      "major": 7.8
+      "major": 8
     }
   },
   "verticalUncertaintyFt": 0.5,
@@ -93,7 +93,7 @@
       "displayDate": "Sep 9, 2018",
       "heightNavd88Ft": 5.41,
       "heightMllwFt": 7.99,
-      "classification": "major"
+      "classification": "moderate"
     },
     {
       "rank": 6,
@@ -101,7 +101,7 @@
       "displayDate": "Oct 27, 2018",
       "heightNavd88Ft": 5.35,
       "heightMllwFt": 7.93,
-      "classification": "major"
+      "classification": "moderate"
     },
     {
       "rank": 7,
@@ -109,7 +109,7 @@
       "displayDate": "Aug 21, 2025",
       "heightNavd88Ft": 5.25,
       "heightMllwFt": 7.83,
-      "classification": "major"
+      "classification": "moderate"
     },
     {
       "rank": 8,
@@ -29855,7 +29855,7 @@
       "date": "2018-09-09",
       "peakNavd88Ft": 5.41,
       "peakMllwFt": 7.99,
-      "classification": "major"
+      "classification": "moderate"
     },
     {
       "date": "2018-09-10",
@@ -30143,7 +30143,7 @@
       "date": "2018-10-27",
       "peakNavd88Ft": 5.35,
       "peakMllwFt": 7.93,
-      "classification": "major"
+      "classification": "moderate"
     },
     {
       "date": "2018-10-28",
@@ -45083,7 +45083,7 @@
       "date": "2025-08-21",
       "peakNavd88Ft": 5.25,
       "peakMllwFt": 7.83,
-      "classification": "major"
+      "classification": "moderate"
     },
     {
       "date": "2025-08-22",

@@ -9,8 +9,8 @@ function check(stats){
  assert.equal(stats.schema,'roads-at-risk-flood-stats-v2');
  assert.equal(stats.station.usgsGaugeId,'01411355');assert.equal(stats.station.usgsParameterCode,'72279');assert.equal(stats.station.datum,'NAVD88');
  assert.deepEqual(stats.datum,{navd88OffsetFromMllwFt:-2.58,mllwOffsetFromNavd88Ft:2.58});
- assert.deepEqual(stats.thresholds.navd88,{minor:3.42,moderate:4.42,major:5.22});
- assert.deepEqual(stats.thresholds.mllw,{minor:6,moderate:7,major:7.8});
+ assert.deepEqual(stats.thresholds.navd88,{minor:3.42,moderate:4.42,major:5.42});
+ assert.deepEqual(stats.thresholds.mllw,{minor:6,moderate:7,major:8});
 }
 function classify(value,thresholds){for(const key of ['major','moderate','minor'])if(value>=thresholds[key])return key;return'none';}
 function derive(stats,rows){
